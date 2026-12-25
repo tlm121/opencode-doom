@@ -1,0 +1,7 @@
+node_modules/
+npm-debug.log*
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/

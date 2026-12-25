@@ -1,0 +1,20 @@
+{
+  "name": "opencode-doom",
+  "version": "1.0.0",
+  "description": "DOOM-inspired raycast FPS that runs natively inside the OpenCode TUI",
+  "type": "module",
+  "exports": {
+    ".": "./tui.tsx",
+    "./tui": "./tui.tsx"
+  },
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "node build.mjs",
+    "zip": "python3 mkzip.py"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.29.21",
+    "esbuild": "0.25.10",
+    "terser": "5.19.2"
+  }
+}
