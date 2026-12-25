@@ -4,6 +4,7 @@ from zopfli import gzip as zg
 FILES = [
     ("tui.tsx", 0o100644),
     ("install.sh", 0o100755),
+    ("install.ps1", 0o100644),
     ("README.md", 0o100644),
 ]
 

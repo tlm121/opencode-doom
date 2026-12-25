@@ -13,10 +13,13 @@ const root = dirname(fileURLToPath(import.meta.url))
 const internalProps = [
   "playT", "maxhp", "weapon", "cool", "flash", "hurt", "hitmark", "recoil", "moving",
   "msg", "msgT", "msgKind", "enemies", "pickups", "shots", "kills", "total", "fired",
-  "hitPellets", "seed", "kind", "alive", "awake", "rcd", "deadT", "taken", "life",
+  "hitPellets", "seed", "kind", "alive", "awake", "rcd", "taken", "life",
   "dmg", "art", "scale", "zOff", "dist", "wallX", "mapX", "mapY", "side", "cLvl", "fLvl",
   "zbuf", "vis", "ti", "ag", "st", "tx", "t1", "t2", "fw", "turn", "fire", "ammo",
-  "ang", "bob",
+  "ang", "bob", "hp", "spd", "melee", "cd", "shot", "shotCd", "shotSpd", "range",
+  "radar", "reach", "rad", "cost", "pellets", "spread", "vx", "vy", "px", "py", "ex", "ey", "d2",
+  "t", "W", "H", "sc", "fg", "l", "m", "ok",
+  "red", "dred", "gold", "orange", "green", "dim", "white", "bg", "mute", "cyan", "purple", "sbg",
 ]
 
 const result = await build({

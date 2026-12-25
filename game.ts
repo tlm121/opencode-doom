@@ -52,7 +52,7 @@ export function newGame(state = "title") {
   }
   for (const [c, x, y] of ET) {
     const kind = c === "I" ? "imp" : "baron", k = KIND[kind]
-    g.enemies.push({ kind, x: x + .5, y: y + .5, hp: k.hp, max: k.hp, alive: true, awake: false, cd: 0, rcd: .8 + rand(g) * 1.4, flash: 0, deadT: 0 })
+    g.enemies.push({ kind, x: x + .5, y: y + .5, hp: k.hp, maxhp: k.hp, alive: true, awake: false, cd: 0, rcd: .8 + rand(g) * 1.4, flash: 0 })
   }
   for (const [c, x, y] of PT) g.pickups.push({ kind: c === "A" ? "ammo" : "med", x: x + .5, y: y + .5, taken: false })
   return g
@@ -112,7 +112,7 @@ function hurt(g, dmg) {
 function damage(g, e, dmg) {
   e.hp -= dmg; e.flash = .12; e.awake = true
   if (e.hp <= 0 && e.alive) {
-    e.alive = false; e.deadT = 0; g.kills++
+    e.alive = false; g.kills++
     say(g, KIND[e.kind].name + " DOWN", 2, 1.5)
     if (g.kills >= g.total) { g.open = true; say(g, "EXIT OPEN — REACH THE GREEN PORTAL", 2, 5) }
   }
@@ -141,7 +141,7 @@ export function update(g, dt, inp) {
   g.cool = Math.max(0, g.cool - dt); g.flash = Math.max(0, g.flash - dt)
   g.hurt = Math.max(0, g.hurt - dt); g.hitmark = Math.max(0, g.hitmark - dt)
   g.recoil = Math.max(0, g.recoil - dt); g.msgT = Math.max(0, g.msgT - dt)
-  for (const e of g.enemies) { e.flash = Math.max(0, e.flash - dt); if (!e.alive) e.deadT += dt }
+  for (const e of g.enemies) e.flash = Math.max(0, e.flash - dt)
   if (g.state === "title") { g.ang = .38 * Math.sin(g.t * .35); return }
   if (g.state !== "play") return
   g.playT += dt

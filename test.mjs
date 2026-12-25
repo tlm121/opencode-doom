@@ -143,7 +143,7 @@ g.px = 21.0; g.py = 3.5; g.ang = 0; g.ammo = 30
 const impBehindWall = g.enemies.find(e => e.x === 27.5 && e.y === 3.5)
 assert.ok(impBehindWall)
 shoot(g)
-assert.equal(impBehindWall.hp, impBehindWall.max)
+assert.equal(impBehindWall.hp, impBehindWall.maxhp)
 g.px = 3.5; g.py = 3.5; g.ang = 0; g.cool = 0; g.ammo = 30
 // enemy at 16.5 is inside range; move it far away to check max range
 for (const e of g.enemies) { e.x = 2.5; e.y = 19.5 }
@@ -151,7 +151,7 @@ const far = g.enemies[0]
 far.x = 26.5; far.y = 3.5
 g.px = 3.5; g.py = 3.5
 shoot(g)
-assert.equal(far.hp, far.max, "target beyond 15 units is not hit")
+assert.equal(far.hp, far.maxhp, "target beyond 15 units is not hit")
 
 // Out of ammo
 g = newGame("play"); g.ammo = 0; g.weapon = 0; g.cool = 0

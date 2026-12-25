@@ -47,7 +47,7 @@ const norm = s => String(s ?? "").replace(/\s+/g, " ").trim()
 const fit = (s, n) => n <= 0 ? "" : s.length > n ? (n > 2 ? s.slice(0, n - 2) + ".." : s.slice(0, n)) : s
 // Snapshot of the active session: model, status, and what the model is doing right now.
 function readSide(ctx, sid) {
-  const s = { has: !!sid, st: "NO SESSION", m: "", fg: UI.white, sc: UI.dim, l: "NO SESSION", tx: "Start a chat to see what the model is doing." }
+  const s = { ok: !!sid, st: "NO SESSION", m: "", fg: UI.white, sc: UI.dim, l: "NO SESSION", tx: "Start a chat to see what the model is doing." }
   if (!sid) return s
   try {
     const d = ctx.data, info = d.session.get(sid), msgs = d.session.message.list(sid) || [], run = d.session.status(sid) === "running"
@@ -242,7 +242,7 @@ function renderSide(buf, x0, Y0, rows, iw, s, spin) {
   const st = s.st, ic = st === "RUNNING" ? SPIN[spin % SPIN.length] : st === "ERROR" ? "▲" : "●"
   row(1, "MODEL // ACTIVITY", UI.gold)
   row(2, ic + " " + st, s.sc)
-  row(3, s.m, s.has ? UI.white : UI.dim)
+  row(3, s.m, s.ok ? UI.white : UI.dim)
   row(4, "─".repeat(iw), ln)
   row(5, s.l, s.fg)
   let tx = s.tx || ""
